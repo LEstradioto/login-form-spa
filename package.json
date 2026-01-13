@@ -1,0 +1,35 @@
+{
+  "name": "login-form-spa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A polished, accessible login form SPA - Portfolio demo",
+  "author": "Your Name",
+  "license": "MIT",
+  "homepage": "https://lestradioto.github.io/login-form-spa",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "build:gh-pages": "vite build --base=/login-form-spa/",
+    "preview": "vite preview",
+    "preview:gh-pages": "vite preview --base=/login-form-spa/",
+    "lint": "biome lint ./src",
+    "format": "biome format --write ./src",
+    "check": "biome check --write ./src",
+    "clean": "rm -rf dist node_modules/.vite",
+    "deploy": "npm run build:gh-pages && gh-pages -d dist"
+  },
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "latest",
+    "modern-normalize": "latest",
+    "canvas-confetti": "latest"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "latest",
+    "@vitejs/plugin-react": "latest",
+    "gh-pages": "latest",
+    "vite": "latest"
+  }
+}
