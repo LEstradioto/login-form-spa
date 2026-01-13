@@ -43,32 +43,6 @@ const getDelay = () => {
 }
 
 /**
- * Check if email exists in database
- * (Legacy from 2-step flow, kept for potential future use)
- */
-export async function checkEmail(email) {
-  await delay(getDelay())
-
-  // Handle test scenarios
-  if (mockConfig.scenario === SCENARIOS.NETWORK_ERROR) {
-    throw new Error('Network error. Please check your connection.')
-  }
-
-  if (mockConfig.scenario === SCENARIOS.ERROR) {
-    throw new Error('Server error. Please try again later.')
-  }
-
-  const normalizedEmail = email.toLowerCase().trim()
-  const userExists = normalizedEmail in MOCK_USERS
-
-  return {
-    success: true,
-    exists: userExists,
-    email: normalizedEmail,
-  }
-}
-
-/**
  * Verify password and authenticate user
  */
 export async function verifyPassword(email, password, rememberMe = false) {

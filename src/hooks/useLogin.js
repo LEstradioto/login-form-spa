@@ -152,7 +152,14 @@ export function useLogin() {
 
   // Submit login form
   const submitLogin = useCallback(async () => {
-    const { email, password, rememberMe } = state
+    // Get current state via setState to avoid stale closures
+    let currentState
+    setState((prev) => {
+      currentState = prev
+      return prev
+    })
+
+    const { email, password, rememberMe } = currentState
 
     // Validate email
     const emailError = validateEmail(email)
@@ -199,11 +206,18 @@ export function useLogin() {
         error: error.message || 'Something went wrong. Please try again.',
       }))
     }
-  }, [state])
+  }, [])
 
   // Submit create account form
   const submitCreateAccount = useCallback(async () => {
-    const { email, password, confirmPassword } = state
+    // Get current state via setState to avoid stale closures
+    let currentState
+    setState((prev) => {
+      currentState = prev
+      return prev
+    })
+
+    const { email, password, confirmPassword } = currentState
 
     // Validate email
     const emailError = validateEmail(email)
@@ -239,7 +253,7 @@ export function useLogin() {
       user: { email, name: email.split('@')[0] },
     }))
     fireConfetti()
-  }, [state])
+  }, [])
 
   // Reset to initial state (sign out)
   const reset = useCallback(() => {
